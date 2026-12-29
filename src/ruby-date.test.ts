@@ -180,6 +180,15 @@ describe('parse', () => {
     expect(RubyDate.parse('2021-04-27T00:00:00.000Z')).toBeDate(2021, 4, 27)
   })
 
+  test('reject 1582-10-05 ... 1582-10-14', () => {
+    expect(RubyDate.parse('1582-10-04')).toBeDate(1582, 10, 4)
+    expect(RubyDate.parse('1582-10-05')).toBeNull()
+    expect(RubyDate.parse('09/10/1582')).toBeNull()
+    expect(RubyDate.parse('October 10, 1582')).toBeNull()
+    expect(RubyDate.parse('1582-10-14T23:30:00-04:00')).toBeNull()
+    expect(RubyDate.parse('1582-10-15')).toBeDate(1582, 10, 15)
+  })
+
   test('invalid date', () => {
     expect(RubyDate.parse('2026-13-05')).toBeNull()
     expect(RubyDate.parse('2026-08-32')).toBeNull()

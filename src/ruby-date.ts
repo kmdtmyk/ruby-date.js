@@ -39,7 +39,7 @@ export default class RubyDate{
 
     const createDate = (year: number, month: number, day: number): RubyDate | null => {
       try{
-        const date = new RubyDate(year, month, day)
+        const date = skipNonExistentDate(new RubyDate(year, month, day))
         if(year !== date.year() || month !== date.month() || day !== date.day()){
           return null
         }
@@ -85,7 +85,7 @@ export default class RubyDate{
     const year = date.getFullYear()
     const month = date.getMonth() + 1
     const day = date.getDate()
-    return new RubyDate(year, month, day)
+    return createDate(year, month, day)
   }
 
   static today(): RubyDate{
